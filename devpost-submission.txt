@@ -1,0 +1,42 @@
+AccessLens - Adaptive Learning Barrier Repair Engine
+
+Tagline: Don't fix the student. Fix the lesson.
+Pitch: Most accessibility tools ask students to choose how they want to learn. AccessLens learns from which accessibility interventions actually help them and adapts future learning experiences accordingly.
+
+Theme: Accessible Education
+Ryze Submission ID: RYZE-MKYMD7
+Developed by Ayesha Javed.
+
+Problem
+Students may struggle with one specific sentence in a lesson, because of dense information, crowded words, visibility, or losing their place. Teachers often do not know exactly where the barrier is or which format helps. Fixed accessibility settings for a whole lesson do not fit every student, and assistive technology can be expensive or unavailable for students in Pakistan, including Urdu and mixed-language material on low-end devices.
+
+Solution
+AccessLens is a feedback-driven adaptive learning interface, not machine learning. The student selects the difficult sentence, or the system flags long sentences as possible barriers. The student can also choose "I'm not sure". The repair loop tries formats one at a time and learns from the student's feedback: helpful formats are prioritized for the same barrier next time, unhelpful formats move down. The result is a personal Learning Fingerprint and a student-controlled teacher report with no name, diagnosis, device information, or original lesson text.
+
+Features
+1. Barrier Detection: clickable sentences, long-sentence flags, "I'm not sure" guided option, English, Urdu sample, and mixed-language lessons, paste your own text.
+2. Adaptive Repair Loop: six strategies, information chunks, comfort spacing, clear large print, one chunk at a time, listen to the sentence with read aloud (Urdu voice for Urdu text, English otherwise), and key words highlighted. Feedback scoring: easier +2, a little +1, not yet -1, automatic alternative when a format does not help.
+3. Learning Fingerprint: strategy effectiveness from real feedback only, no diagnosis or guessed ability scores.
+4. Teacher Accessibility Report: preview, explicit consent, JSON download or plain-text copy, before and after reading comfort ratings included, privacy minimized.
+5. Optional comprehension check for the biology sample with instant feedback.
+6. Accessible interface: large controls, keyboard operation, visible focus, aria labels, adjustable text size, right-to-left Urdu support.
+
+Tools
+HTML, CSS, JavaScript, Web Speech API (speechSynthesis) for read aloud, Intl.Segmenter for English and Urdu sentence splitting. No backend, no login, no paid API, no API key. Engine tests included: 16 assertions passing.
+
+Honest limitations
+No real-user testing yet. Feedback measures reading comfort, not proven learning improvement. Novelty is a proposed contribution, not a verified world-first claim. Read aloud quality depends on the device voice, and Urdu voice may not exist on every computer. Teacher aggregation across students is future scope.
+
+Future scope
+Teacher dashboard importing multiple anonymous reports, common-barrier analytics, PDF lesson import, more Urdu educational content, classroom pilot with real students.
+
+90-second demo script
+Before recording: run python -m http.server 8000 in the folder, open http://localhost:8000 in Chrome. Use the Biology English sample.
+0-10s, show home and Reading lab. Say: "Students often struggle with one specific sentence, but teachers do not know why. AccessLens finds that barrier."
+10-20s, set comfort before to 2, click the flagged long second sentence. Say: "I rate my comfort, then select exactly where the barrier is. Long sentences are flagged automatically."
+20-35s, choose Too much information, click Find a helpful format, chunks appear, click Not yet. Say: "The repair loop tries information chunks first. If it does not help, it automatically tries a different format."
+35-50s, next format appears, click Yes, easier. Start repair again on same sentence, successful format comes first. Say: "My feedback changes the ranking. Next time this barrier appears, the format that helped is suggested first."
+50-62s, open Learning fingerprint, set comfort after to 4. Say: "This fingerprint is built only from what actually helped me, not from a diagnosis. My comfort went from 2 to 4."
+62-75s, switch sample to Urdu sample, open lesson, show right-to-left sentences. Say: "It also supports Urdu and mixed-language lessons for students in Pakistan, on low-end devices, with no account and no cost."
+75-87s, Teacher report tab, tick consent, download JSON. Say: "Teachers receive what helped, without my name, diagnosis, or the original lesson text."
+87-90s, end on brand. Say: "AccessLens. Don't fix the student. Fix the lesson."

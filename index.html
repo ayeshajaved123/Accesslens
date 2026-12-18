@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AccessLens — Learning without barriers</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to reading workspace</a>
+<header class="masthead">
+  <a class="brand" href="#" aria-label="AccessLens home"><span class="brandmark" aria-hidden="true">AL</span><span>AccessLens<span class="dot">.</span><small>Learning without barriers</small></span></a>
+  <div class="header-actions"><span class="privacy"><span class="lock" aria-hidden="true">✓</span> On-device processing</span><button id="reset" class="quiet">Clear session</button></div>
+</header>
+<main id="main">
+<section class="intro">
+  <div><p class="eyebrow">ACCESSIBLE EDUCATION</p><h1>Don't fix the student.<br>Fix the lesson.</h1><p class="intro-copy">Find what makes a lesson difficult to access, try a different reading format, and let your feedback guide the next repair.</p></div>
+  <aside class="intro-note"><div class="rule"></div><strong>Same knowledge.<br>Different ways to access it.</strong><p>For every learner, without a diagnosis or an account.</p></aside>
+</section>
+<nav aria-label="Workspace sections" class="tabs"><button id="tab-read" aria-current="page">Reading lab</button><button id="tab-profile">Learning fingerprint <span id="count" class="count">0</span></button><button id="tab-report">Teacher report</button></nav>
+<section id="workspace" tabindex="-1" aria-labelledby="tab-read">
+<div class="layout">
+<aside class="source panel">
+  <div class="panel-top"><h2>Lesson source</h2><span class="subtle">Plain text</span></div>
+  <p class="muted">Paste a passage or start with a sample.</p>
+  <label for="sample">Sample lesson</label><select id="sample"><option value="en">Biology · English</option><option value="ur">Urdu sample · Science اردو</option><option value="mixed">Computer science · Mixed</option><option value="custom">Custom lesson</option></select>
+  <label for="language">Reading language</label><select id="language"><option value="auto">Auto detect</option><option value="en">English</option><option value="ur">Urdu / اردو</option></select>
+  <label for="lesson">Lesson text</label><textarea id="lesson" maxlength="20000" rows="9" dir="auto" spellcheck="false"></textarea>
+  <div class="under"><span id="length">0 / 20,000</span><span>Not saved</span></div>
+  <button id="load" class="primary full">Open lesson</button>
+  <p class="note" id="source-note" role="status"></p>
+  <div class="divider"></div>
+  <label class="check"><input type="checkbox" id="remember"> Remember repair preferences on this device</label>
+  <p class="small muted">Only strategy scores are stored with permission. Lesson text and reports stay in this session.</p>
+</aside>
+<div class="reading panel">
+  <div class="panel-top"><div><p class="eyebrow">READING LAB</p><h2>Find a barrier</h2></div><button class="quiet" id="zoom">Text size: 100%</button></div>
+  <p class="muted">Select any sentence that is difficult. Long sentences are flagged as possible barriers, not diagnosed difficulties.</p>
+  <fieldset class="comfort"><legend>Before repairs: how comfortable is this lesson to read? (1 hard, 5 easy)</legend><div class="comfort-row" id="comfort-before"></div></fieldset>
+  <div id="sentences" class="sentence-list" aria-label="Lesson sentences"></div>
+  <p class="small muted" id="lesson-info"></p>
+  <div class="divider"></div>
+  <fieldset class="quiz"><legend>Optional check (biology sample)</legend><p class="small muted">What do plants release during photosynthesis?</p><label class="choice"><input type="radio" name="quiz" value="oxygen"> Oxygen</label><label class="choice"><input type="radio" name="quiz" value="carbon"> Carbon dioxide</label><label class="choice"><input type="radio" name="quiz" value="nitrogen"> Nitrogen</label><button id="quiz-check" class="secondary">Check answer</button><p id="quiz-note" class="note" role="status"></p></fieldset>
+</div>
+<aside class="repair panel" aria-labelledby="repair-title">
+  <div class="panel-top"><div><p class="eyebrow">ADAPTIVE REPAIR</p><h2 id="repair-title">Try a repair</h2></div></div>
+  <p id="selection-info" class="muted">Choose a sentence to begin.</p>
+  <fieldset id="barrier-field"><legend>What makes it difficult?</legend>
+  <label class="choice"><input type="radio" name="barrier" value="density" checked> Too much information at once</label>
+  <label class="choice"><input type="radio" name="barrier" value="spacing"> Words feel crowded</label>
+  <label class="choice"><input type="radio" name="barrier" value="visibility"> Text is difficult to see</label>
+  <label class="choice"><input type="radio" name="barrier" value="focus"> Hard to keep my place</label>
+  <label class="choice"><input type="radio" name="barrier" value="unknown"> I'm not sure</label></fieldset>
+  <button id="start" class="primary full">Find a helpful format</button>
+  <div id="intervention" hidden>
+    <div class="divider"></div>
+    <div class="panel-top"><strong id="strategy-name"></strong><span class="subtle" id="attempt"></span></div>
+    <p id="why" class="small muted"></p>
+    <div id="adapted" tabindex="0" class="adapted"></div>
+    <div id="listen-controls" hidden><button id="speak" class="primary">Play read aloud</button><button id="stop-speak" class="quiet">Stop</button><span id="speak-note" class="small muted" role="status"></span></div>
+    <div id="chunk-controls" hidden><button id="prev-chunk" class="quiet">Previous</button><span id="chunk-counter"></span><button id="next-chunk" class="quiet">Next</button></div>
+    <fieldset id="feedback"><legend>Was this easier to read?</legend><div class="feedback-buttons"><button id="helpful" class="primary">Yes, easier</button><button id="partial" class="secondary">A little</button><button id="no" class="secondary">Not yet</button></div></fieldset>
+    <p id="feedback-note" role="status" class="note"></p>
+    <button id="retry" class="quiet full" hidden>Try another format</button>
+  </div>
+</aside>
+</div>
+</section>
+<section id="profile" hidden tabindex="-1" aria-labelledby="tab-profile">
+<div class="section-head"><div><p class="eyebrow">YOUR READING EXPERIENCE</p><h2>Learning fingerprint</h2><p class="muted">A pattern of what actually helped—not a diagnosis or a predicted ability score.</p></div></div>
+<div class="metrics" id="metrics"></div>
+<fieldset class="comfort panel"><legend>After repairs: how comfortable is this lesson to read now? (1 hard, 5 easy)</legend><div class="comfort-row" id="comfort-after"></div></fieldset>
+<div class="report-grid"><div class="panel"><h3>Strategy effectiveness</h3><p class="muted small">Preference score = helpful (+2), a little (+1), not yet (−1). Scores guide subsequent suggestions for the same barrier.</p><div id="strategy-stats"></div></div><div class="panel"><h3>Repair history</h3><p class="muted small">Only current-session feedback appears here.</p><div id="history"></div></div></div>
+</section>
+<section id="report" hidden tabindex="-1" aria-labelledby="tab-report">
+<div class="section-head"><div><p class="eyebrow">STUDENT-CONTROLLED SHARING</p><h2>Teacher accessibility report</h2><p class="muted">Share what helped without sharing your identity or the original lesson.</p></div></div>
+<div class="report-grid"><div class="panel"><h3>Report preview</h3><pre id="report-preview" tabindex="0"></pre></div><div class="panel export"><h3>Before you share</h3><p>Reports contain sentence numbers, reported barriers, attempted formats and feedback. Sentence numbers refer to the current lesson only.</p><p>No name, diagnosis, device ID, lesson content or saved profile is included. However, context or sharing channels may reveal your identity.</p><label class="check"><input type="checkbox" id="consent"> I reviewed this report and want to export it.</label><button id="download" class="primary full" disabled>Download JSON report</button><button id="copy" class="secondary full" disabled>Copy plain-text report</button><p id="report-note" class="note" role="status"></p></div></div>
+</section>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<footer><span>Developed by Ayesha Javed · © 2026 AccessLens</span><span>No account · No external services</span></footer>
+</body></html>
